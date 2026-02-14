@@ -1,0 +1,63 @@
+<html>
+<head>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2>Every moment with you is a special one! ✨</h2>
+
+<div class="gallery">
+
+<div class="tile"><img src="photos/tile1.jpg"></div>
+<div class="tile"><img src="photos/tile2.jpg"></div>
+<div class="tile"><img src="photos/tile3.jpg"></div>
+<div class="tile"><img src="photos/tile4.jpg"></div>
+<div class="tile"><img src="photos/tile5.jpg"></div>
+<div class="tile"><img src="photos/tile6.jpg"></div>
+<div class="tile"><img src="photos/tile7.jpg"></div>
+<div class="tile"><img src="photos/tile8.jpg"></div>
+
+</div>
+
+
+<h3 id="finalLine" class="hidden">
+I love you so much, Saloni ❤️
+</h3>
+
+<audio id="music">
+<source src="music/final.mp3">
+</audio>
+
+<script>
+
+// same music engine
+const music=document.getElementById("music");
+
+music.currentTime=sessionStorage.getItem("musicTime");
+music.play();
+
+window.addEventListener("beforeunload",function(){
+sessionStorage.setItem("musicTime",music.currentTime);
+});
+
+// tile reveal
+let tiles=document.querySelectorAll(".tile");
+
+tiles.forEach((tile,i)=>{
+
+setTimeout(()=>{
+tile.classList.add("show");
+},i*1000);
+
+});
+
+// final line
+setTimeout(()=>{
+finalLine.classList.remove("hidden");
+},tiles.length*1000+1000);
+
+</script>
+
+</body>
+</html>

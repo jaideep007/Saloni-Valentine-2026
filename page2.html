@@ -1,0 +1,47 @@
+<html>
+<head>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h2>Are you sure? Take a look at this memory</h2>
+
+<img id="img" src="photos/image1.jpg" class="hidden">
+
+<h3 id="valentineText" class="hidden">
+Will you be my Valentine?
+</h3>
+
+<div id="buttons" class="hidden">
+
+<button class="yes-btn" onclick="go('happy.html')">Yes</button>
+<button onclick="go('page3.html')">No</button>
+
+</div>
+
+</div>
+
+<script>
+
+// Step 1: show image
+setTimeout(()=>img.classList.remove("hidden"),1000);
+
+// Step 2: show text below image
+setTimeout(()=>valentineText.classList.remove("hidden"),2000);
+
+// Step 3: wait 1 sec, then show buttons
+setTimeout(()=>buttons.classList.remove("hidden"),3000);
+
+
+function go(page){
+document.body.classList.add("fade-out");
+setTimeout(()=>window.location=page,800);
+}
+
+</script>
+
+</body>
+</html>

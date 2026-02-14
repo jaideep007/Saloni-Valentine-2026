@@ -1,0 +1,39 @@
+<html>
+<head>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>Hello Puchu, it's the 14th of February.</h1>
+<h2>Will you be my Valentine?</h2>
+
+<div id="buttons" class="hidden">
+
+<button class="yes-btn" onclick="go('happy.html')">Yes</button>
+<button onclick="go('page2.html')">No</button>
+
+</div>
+
+</div>
+
+<script>
+
+setTimeout(()=>{
+document.getElementById("buttons").classList.remove("hidden");
+},1000);
+
+function go(page){
+
+document.body.classList.add("fade-out");
+
+setTimeout(()=>window.location=page,800);
+
+}
+
+</script>
+
+</body>
+</html>
